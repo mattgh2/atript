@@ -24,11 +24,11 @@ FINETUNED_PATH: Path = WEB_PATH / 'finetuned'
 
 @dataclass(frozen=True)
 class Defaults:
-    resolution: str = "15min"
-    pred_length: int = 24
-    context_length: int = 256
-    quantiles: list[float] = field(default_factory=lambda: [0.1,0.5,0.9])
-    prediction_interval: tuple[float, float] = (0.1,0.9)
+    resolution: str = "1min"
+    pred_length: int = 3
+    context_length: int = 1024
+    quantiles: list[float] = field(default_factory=lambda: [0.2,0.4,0.6])
+    prediction_interval: tuple[float, float] = (0.4, 0.6)
 @dataclass
 class Settings:
     massive_api_key: str
